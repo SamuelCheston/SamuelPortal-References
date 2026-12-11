@@ -93,7 +93,7 @@ type Options struct {
 	client *http.Client
 }
 
-type Summary struct{ OK, Missing, Failed, Pending int }
+type Summary struct{ OK, Missing, Failed, Pending, Updated int }
 
 func readConfig(root string) (projectConfig, error) {
 	var config projectConfig
@@ -264,6 +264,7 @@ func Sync(ctx context.Context, options Options, log io.Writer) (Summary, error) 
 		}
 	}
 	summary.Pending = len(state.TranslationQueue)
+	summary.Updated = written
 	if err := atomicFile(filepath.Join(directory, "_translation-queue.md"), translationQueue(state.TranslationQueue, timestamp)); err != nil {
 		return summary, err
 	}

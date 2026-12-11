@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh and publish Samuel Portal reference material
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/portal-references/work
+EnvironmentFile=%h/portal-references/env.local
+ExecStart=%h/portal-references/bin/portal-sync -root %h/portal-references/work -publish %h/portal-references/packs
+TimeoutStartSec=15min

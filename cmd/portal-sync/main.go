@@ -7,6 +7,7 @@ import (
 	"log"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"syscall"
@@ -18,6 +19,7 @@ import (
 func main() {
 	root := flag.String("root", ".", "root containing content/config and content/references")
 	only := flag.String("only", "", "comma-separated project names")
+	publish := flag.String("publish", "", "sync and atomically publish a content-addressed pack here")
 	force := flag.Bool("force", false, "refresh fresh generated shards")
 	pack := flag.String("pack", "", "write a versioned reference pack to this directory")
 	example := flag.Bool("canonical-only", false, "pack source-controlled documents without generated English/Chinese snapshots")
@@ -25,6 +27,9 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	if *pack != "" {
+		if *publish != "" {
+			log.Fatal("-pack and -publish are different operations")
+		}
 		manifest, err := refsync.Pack(*root, *pack, *example)
 		if err != nil {
 			log.Fatal(err)
@@ -50,6 +55,14 @@ func main() {
 		log.Fatal(err)
 	}
 	fmt.Printf("reference sync done: %d ok, %d missing, %d failed, %d pending\n", summary.OK, summary.Missing, summary.Failed, summary.Pending)
+	_, latestErr := os.Lstat(filepath.Join(*publish, "latest"))
+	if *publish != "" && (summary.Updated > 0 || summary.Failed == 0 && os.IsNotExist(latestErr)) {
+		manifest, err := refsync.PublishPack(*root, *publish)
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("published reference version %s (%d files)\n", manifest.ContentVersion, len(manifest.Files))
+	}
 	if summary.Failed > 0 {
 		os.Exit(1)
 	}

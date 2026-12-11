@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Samuel Portal reference material daily
+
+[Timer]
+OnCalendar=*-*-* 04:17:00
+RandomizedDelaySec=15min
+Persistent=true
+Unit=samuel-portal-references.service
+
+[Install]
+WantedBy=timers.target

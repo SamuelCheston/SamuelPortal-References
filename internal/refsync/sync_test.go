@@ -174,3 +174,34 @@ func read(t *testing.T, path string) string {
 	}
 	return string(bytes.Clone(raw))
 }
+
+func TestPublishPackUsesVersionedImmutableDirectories(t *testing.T) {
+	root, destination := t.TempDir(), t.TempDir()
+	if err := atomicFile(filepath.Join(root, "content/config/projects.json"), []byte("{}")); err != nil {
+		t.Fatal(err)
+	}
+	document := filepath.Join(root, "content/references/topic.en.md")
+	if err := atomicFile(document, []byte("first version")); err != nil {
+		t.Fatal(err)
+	}
+	first, err := PublishPack(root, destination)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := atomicFile(document, []byte("second version")); err != nil {
+		t.Fatal(err)
+	}
+	second, err := PublishPack(root, destination)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if first.ContentVersion == second.ContentVersion {
+		t.Fatal("changed content did not produce a new pack")
+	}
+	if link, err := os.Readlink(filepath.Join(destination, "latest")); err != nil || link != second.ContentVersion {
+		t.Fatalf("incorrect published symlink %s, %v", link, err)
+	}
+	if got := read(t, filepath.Join(destination, first.ContentVersion, "content/references/topic.en.md")); got != "first version" {
+		t.Fatalf("previous version changed: %q", got)
+	}
+}
