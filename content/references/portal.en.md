@@ -18,4 +18,9 @@ The material covers identity and Minecraft services, Rusted Warfare servers and 
 Ask by project name ("What is Scribe?"), by a complete chain ("Which projects make up the Minecraft skin site?"), by comparison ("Armorial vs BlessingSkin"), or by history ("When was HRPAuth renamed?"). Old names work too. The home screen offers six starting points: what the portal is, which topics exist, how to find answers faster, how the skin-site services fit together, the Armorial identity ecosystem, and the confirmed project renames.
 
 ## Privacy and conversation storage
-Conversation history stays in the visitor's own browser, not on the server; each browser keeps its own copy and can clear it. A visitor may also save OpenAI-compatible API settings, including a key, in browser storage. Those settings are relayed with each request but are not persisted or logged by the portal server, and are not written into exported conversations. Questions are sent to the configured model service to generate an answer, and the server may fetch public documents from a maintained allowlist when local evidence is insufficient. Do not enter passwords, identity numbers or contact details.
+Conversation history stays in the visitor's own browser; each browser keeps its own copy and can clear it. Questions are sent to the site-configured model service to generate an answer, and the server may fetch public documents from a maintained allowlist when local evidence is insufficient. Visitors use the site's model settings. Do not enter passwords, identity numbers or contact details.
+
+## Health endpoint response
+The Portal's GET /api/health normally returns HTTP 200 with ok: true. If loading the reference corpus or building the success response throws inside the handler's try block, its catch explicitly returns HTTP 500 with ok: false. This branch covers failures inside the try block.
+
+The buildId identifies the running release. Model diagnostics expose apiKeyConfigured as a boolean for each target and omit the API key itself.
