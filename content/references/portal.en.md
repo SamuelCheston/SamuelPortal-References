@@ -21,6 +21,10 @@ Ask by project name ("What is Scribe?"), by a complete chain ("Which projects ma
 Conversation history stays in the visitor's own browser; each browser keeps its own copy and can clear it. Questions are sent to the site-configured model service to generate an answer, and the server may fetch public documents from a maintained allowlist when local evidence is insufficient. Visitors use the site's model settings. Do not enter passwords, identity numbers or contact details.
 
 ## Health endpoint response
-The Portal's GET /api/health normally returns HTTP 200 with ok: true. If loading the reference corpus or building the success response throws inside the handler's try block, its catch explicitly returns HTTP 500 with ok: false. This branch covers failures inside the try block.
+- Earlier Next.js build ID fallback: if `.next/BUILD_ID` was empty, whitespace-only, missing, or unreadable, the JSON response contained `"buildId": null`. The service read the file once at module load and handled those cases without changing the HTTP status.
+- Go build ID: `buildId` comes from the running binary's build metadata. Local builds default to `development`.
+- Go HTTP status: `GET /api/health` returns HTTP 200 with `ok: true` when its running reference corpus is available. If reading the corpus fails in the running service, it returns HTTP 500 with `ok: false`.
+- Public fields include `ok`, `buildId`, `referenceCount`, `modelMode`, `modelTarget`, and `researchModelTarget`. The Go response also includes `referenceVersion` and `answerRouting`. Model diagnostics expose `apiKeyConfigured` as a boolean for each target and omit the API key itself.
 
-The buildId identifies the running release. Model diagnostics expose apiKeyConfigured as a boolean for each target and omit the API key itself.
+## Reference pack startup validation
+A malformed versioned pack can prevent the Go service from starting.

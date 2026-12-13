@@ -1,6 +1,6 @@
 ---
 title: Samuel 项目进一步参考
-url: https://github.com/SamuelCheston/SamuelPortal-Chat/blob/main/content/references/project-further.md
+url: https://github.com/SamuelCheston/SamuelPortal-References/blob/main/content/references/project-further.md
 publishedAt: 2026-11-29
 summary: 我的单个项目进一步参考，用简洁段落说明职责、上下游、当前状态与继续探索的项目入口。
 tags: 项目进一步参考, ADR, 知识库, Wiki, API 契约, roadmap, runbook
@@ -194,9 +194,9 @@ canonical: project-further.en.md
 项目入口：[README](https://github.com/SamuelCheston/SamuelPortal-Classic/blob/main/README.md) · [项目清单源码](https://github.com/SamuelCheston/SamuelPortal-Classic/blob/main/src/projects.ts)
 
 ## SamuelPortal-Chat
-定位：当前个人门户的 Next.js AI 聊天入口。
-进一步：以第一人称回答作品与生态问题，提供本地资料检索、固定技能、双语切换与浏览器本地历史；本文件以及《Samuel 的项目目录》都是它的本地内容资料。
-项目入口：[content references](https://github.com/SamuelCheston/SamuelPortal-Chat/tree/main/content/references) · [固定技能](https://github.com/SamuelCheston/SamuelPortal-Chat/blob/main/content/skills/portal-fixed/SKILL.md) · [retrieval 源码](https://github.com/SamuelCheston/SamuelPortal-Chat/blob/main/lib/retrieval.ts)
+定位：以第一人称回答作品、生态与历史问题的双语聊天门户，浏览器保留会话历史。
+进一步：Go 分支读取版本化资料包并使用站点模型设置。Next.js 分支维护自己的检索代码和资料目录。Go 版评测和回答分流实验由 ModelLab 维护。
+项目入口：[Go 门户](https://github.com/SamuelCheston/SamuelPortal-Chat/tree/go-migration) · [Go 固定技能](https://github.com/SamuelCheston/SamuelPortal-Chat/blob/go-migration/content/skills/portal-fixed/SKILL.md) · [Go 检索源码](https://github.com/SamuelCheston/SamuelPortal-Chat/blob/go-migration/internal/portal/retrieval.go) · [Next.js 资料](https://github.com/SamuelCheston/SamuelPortal-Chat/tree/main/content/references)
 
 ## MatchCore-Portal
 定位：MatchCore 生态的 Astro 双语产品门户。

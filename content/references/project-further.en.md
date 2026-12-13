@@ -191,9 +191,9 @@ This is the second layer of the project catalogue. When a project is named direc
 - Links: [README](https://github.com/SamuelCheston/SamuelPortal-Classic/blob/main/README.md) · [project list source](https://github.com/SamuelCheston/SamuelPortal-Classic/blob/main/src/projects.ts).
 
 ## SamuelPortal-Chat
-- Role: Next.js AI chat entrance for the current personal portal.
-- Further: answers portfolio and ecosystem questions in the first person, with local reference retrieval, fixed skills, a bilingual switch and browser-local history; this file and the project catalogue are its local content references.
-- Links: [content references](https://github.com/SamuelCheston/SamuelPortal-Chat/tree/main/content/references) · [fixed skill](https://github.com/SamuelCheston/SamuelPortal-Chat/blob/main/content/skills/portal-fixed/SKILL.md) · [retrieval source](https://github.com/SamuelCheston/SamuelPortal-Chat/blob/main/lib/retrieval.ts).
+- Role: first-person portfolio chat with a bilingual interface and browser-local history.
+- Further: the Go branch reads the versioned References pack and uses site model settings. The Next.js branch maintains its own retrieval code and content files. ModelLab owns the Go evaluation and answer-routing experiments.
+- Links: [Go portal](https://github.com/SamuelCheston/SamuelPortal-Chat/tree/go-migration) · [Go fixed skill](https://github.com/SamuelCheston/SamuelPortal-Chat/blob/go-migration/content/skills/portal-fixed/SKILL.md) · [Go retrieval source](https://github.com/SamuelCheston/SamuelPortal-Chat/blob/go-migration/internal/portal/retrieval.go) · [Next.js content](https://github.com/SamuelCheston/SamuelPortal-Chat/tree/main/content/references).
 
 ## MatchCore-Portal
 - Role: Astro bilingual product portal for the MatchCore ecosystem.

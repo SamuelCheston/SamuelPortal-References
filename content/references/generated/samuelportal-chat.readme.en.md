@@ -1,8 +1,8 @@
 ---
-title: SamuelPortal-Chat README
-url: https://github.com/SamuelCheston/SamuelPortal-Chat/blob/main/README.md
+title: SamuelPortal-Chat README (Next.js main snapshot)
+url: https://github.com/SamuelCheston/SamuelPortal-Chat/blob/5534dcfe42b9661a4c4e3020bac91b809835ee4b/README.md
 publishedAt: 2026-11-30
-summary: No repository description.
+summary: Historical Next.js main branch snapshot. The Go branch uses site model settings and independent References packs.
 tags: SamuelPortal-Chat
 lang: en
 status: canonical
@@ -14,19 +14,21 @@ fetchedAt: 2026-11-30T09:56:02.204Z
 ---
 # SamuelPortal-Chat README
 
-> Source: https://github.com/SamuelCheston/SamuelPortal-Chat/blob/main/README.md
+> Source: https://github.com/SamuelCheston/SamuelPortal-Chat/blob/5534dcfe42b9661a4c4e3020bac91b809835ee4b/README.md
 > Repository: SamuelCheston/SamuelPortal-Chat
 > Branch: main
 > Description: No repository description.
 > Topics: n/a
 > Last updated: 2026-11-30
 > Fetched at: 2026-11-30T09:56:02.204Z
+> Scope: the 2026-11-30 Next.js snapshot. For the Go application, see the [Go branch README](https://github.com/SamuelCheston/SamuelPortal-Chat/blob/go-migration/README.md) and the [versioned references source](https://github.com/SamuelCheston/SamuelPortal-References).
+
 # SamuelPortal-Chat
 
 Samuel's first-person work portal chat application. Visitors can ask questions directly, and the portal introduces works, ecosystems and games in the voice of the owner (Samuel), rather than customer-support-style replies or evidence review.
 
 - Framework: Next.js 16 (App Router) + React 19 + TypeScript
-- Model: any OpenAI-compatible endpoint (server-side environment variables, or configuration supplied by the visitor in the browser)
+- Model on this Next.js snapshot: any OpenAI-compatible endpoint (server-side environment variables, or configuration supplied by the visitor in the browser)
 - References: local retrieval over `content/references/*.md` and the periodically synced `content/references/generated/*.md`; English is the source, Chinese is only for translation and transition; when local material is insufficient, public material is fetched from GitHub according to an allowlist, and a constrained retrieval Agent selects the evidence
 - Sessions: stored only locally in the visitor's browser, exportable as Markdown / JSON
 - Languages: Simplified Chinese / English
@@ -98,7 +100,7 @@ curl http://localhost:3000/api/health
 # {"ok":true,"referenceCount":N,"modelMode":"live|mock|unconfigured"}
 ```
 
-## Deploying with PM2
+## Historical Next.js deployment with PM2
 
 The repository includes [ecosystem.config.cjs](ecosystem.config.cjs): app name `samuel-portal-chat`, working directory the repository root, `npm start -- --hostname 127.0.0.1 --port 3001`, `NODE_ENV=production`, automatic restart when memory exceeds 1G.
 
